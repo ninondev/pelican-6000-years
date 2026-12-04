@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六千年灵感悬案 · The Pelican Butterfly Effect</title>
+<style>
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ink: oklch(0.92 0.01 80);
+    --dim: oklch(0.62 0.015 80);
+    --bar: oklch(0.16 0.012 75 / 0.82);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body {
+    height: 100%;
+    background: #07080b;
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, "PingFang SC", sans-serif;
+    overflow: hidden;
+  }
+  #fit {
+    position: fixed; inset: 0;
+    display: grid; place-items: center;
+  }
+  #stage-wrap { position: relative; }
+  canvas#stage { display: block; background: #07080b; }
+  html[data-capture="1"] #bar { visibility: hidden; pointer-events: none; }
+  #bar {
+    position: absolute; left: 50%; bottom: 26px;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 16px;
+    background: var(--bar);
+    border: 1px solid oklch(0.32 0.02 80 / 0.5);
+    border-radius: 14px;
+    backdrop-filter: blur(14px);
+    white-space: nowrap;
+  }
+  #bar button {
+    appearance: none; border: 1px solid oklch(0.4 0.02 80 / 0.55);
+    background: oklch(0.22 0.012 75 / 0.7);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font: 500 13px/1 ui-sans-serif, system-ui, "PingFang SC", sans-serif;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-out), background 0.18s var(--ease-out);
+  }
+  #bar button:hover { background: oklch(0.28 0.015 75 / 0.85); }
+  #bar button:active { transform: scale(0.97); }
+  #bar button.on { background: oklch(0.34 0.05 190 / 0.85); border-color: oklch(0.6 0.08 190 / 0.7); }
+  #btn-play { min-width: 74px; }
+  #hud-time {
+    font: 500 14px/1 ui-monospace, "SF Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    min-width: 64px; text-align: right;
+  }
+  #hud-scene {
+    font: 500 13px/1 "Songti SC", "Noto Serif CJK SC", serif;
+    color: var(--dim);
+    min-width: 7em;
+  }
+  #scrub {
+    width: 340px; accent-color: oklch(0.7 0.06 190);
+    cursor: pointer;
+  }
+  .sep { width: 1px; height: 22px; background: oklch(0.35 0.02 80 / 0.5); }
+</style>
+</head>
+<body>
+<div id="fit">
+  <div id="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div id="bar">
+      <span id="hud-time">00.00s</span>
+      <input id="scrub" type="range" min="0" max="48000" value="0" step="1" aria-label="时间轴">
+      <button id="btn-play" type="button">播放</button>
+      <span class="sep"></span>
+      <span id="hud-scene">八大山人写意</span>
+      <span class="sep"></span>
+      <button data-jump="1.8" type="button">序</button>
+      <button data-jump="6.2" type="button">壹</button>
+      <button data-jump="11.7" type="button">贰</button>
+      <button data-jump="17.2" type="button">叁</button>
+      <button data-jump="22.8" type="button">肆</button>
+      <button data-jump="28.2" type="button">伍</button>
+      <button data-jump="33.8" type="button">陆</button>
+      <button data-jump="39.2" type="button">柒</button>
+      <button data-jump="43.8" type="button">尾</button>
+      <span class="sep"></span>
+      <button id="btn-xray" type="button" title="K">X-Ray</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+<script>
+  // Fit 1920x1080 stage into viewport without scaling the capture pipeline.
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    const c = document.getElementById('stage');
+    c.style.width = 1920 * s + 'px';
+    c.style.height = 1080 * s + 'px';
+  };
+  addEventListener('resize', fit);
+  addEventListener('DOMContentLoaded', fit);
+</script>
+</body>
+</html>

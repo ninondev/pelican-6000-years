@@ -1,0 +1,11 @@
+node_modules/
+work/
+out/
+.DS_Store
+*.mp4
+*.wav
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*
